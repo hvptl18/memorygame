@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alphabet Memory Game</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Courier New', monospace;
+    background:#0a0f1f;
+    color:#00ff99;
+    text-align:center;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    padding:30px;
+    border:2px solid #00ff99;
+    border-radius:15px;
+    box-shadow:0 0 25px #00ff99;
+    background:#111827;
+}
+
+h1{
+    margin-bottom:20px;
+    text-shadow:0 0 15px #00ff99;
+}
+
+#matrix{
+    font-size:2rem;
+    line-height:60px;
+    letter-spacing:12px;
+    margin:20px 0;
+}
+
+#timer{
+    font-size:1.3rem;
+    color:#00ffff;
+    margin-bottom:15px;
+}
+
+button{
+    background:#00ff99;
+    color:black;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    margin:10px;
+}
+
+button:hover{
+    box-shadow:0 0 20px #00ff99;
+}
+
+input{
+    padding:10px;
+    width:80px;
+    text-align:center;
+    font-size:20px;
+    border:2px solid #00ff99;
+    border-radius:8px;
+    background:black;
+    color:#00ff99;
+}
+
+#question{
+    margin-top:20px;
+    font-size:1.2rem;
+}
+
+#result{
+    margin-top:20px;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+#score{
+    margin-top:15px;
+    font-size:1.3rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧠 ALPHABET MEMORY GAME</h1>
+
+    <p>Memorize the matrix before it disappears!</p>
+
+    <div id="timer">Time Left: 5</div>
+
+    <div id="matrix"></div>
+
+    <button onclick="startGame()">Start Game</button>
+
+    <div id="question"></div>
+
+    <br><br>
+
+    <input type="text" id="guess" maxlength="1">
+
+    <button onclick="checkAnswer()">Submit</button>
+
+    <div id="result"></div>
+
+    <div id="score">Score: 0</div>
+
+</div>
+
+<script>
+
+let matrix = [];
+let row, col;
+let score = 0;
+
+function startGame() {
+
+    matrix = [];
+    let output = "";
+
+    for(let i=0;i<3;i++) {
+
+        matrix[i] = [];
+
+        for(let j=0;j<3;j++) {
+
+            matrix[i][j] =
+            String.fromCharCode(
+                65 + Math.floor(Math.random()*26)
+            );
+
+            output += matrix[i][j] + " ";
+        }
+
+        output += "<br>";
+    }
+
+    document.getElementById("matrix").innerHTML = output;
+    document.getElementById("question").innerHTML = "";
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("guess").value = "";
+
+    let time = 5;
+
+    document.getElementById("timer").innerHTML =
+    "Time Left: " + time;
+
+    let countdown = setInterval(() => {
+
+        time--;
+
+        document.getElementById("timer").innerHTML =
+        "Time Left: " + time;
+
+        if(time <= 0){
+
+            clearInterval(countdown);
+
+            document.getElementById("matrix").innerHTML =
+            "❓ MATRIX HIDDEN ❓";
+
+            row = Math.floor(Math.random()*3);
+            col = Math.floor(Math.random()*3);
+
+            document.getElementById("question").innerHTML =
+            "What alphabet was at position (" +
+            row + "," + col + ")?";
+
+        }
+
+    },1000);
+}
+
+function checkAnswer(){
+
+    let userGuess =
+    document.getElementById("guess")
+    .value
+    .toUpperCase();
+
+    if(userGuess === matrix[row][col]){
+
+        document.getElementById("result").innerHTML =
+        "✅ Correct!";
+
+        score += 10;
+
+    }else{
+
+        document.getElementById("result").innerHTML =
+        "❌ Wrong! Correct Answer: " +
+        matrix[row][col];
+    }
+
+    document.getElementById("score").innerHTML =
+    "Score: " + score;
+}
+
+</script>
+
+</body>
+</html>
